@@ -22,7 +22,7 @@ export default function WeddingDay() {
 
       <div className="phere">
         <img className="bg" src="/art/wedding-bg.webp" alt="" width="864" height="1536" loading="lazy" />
-        <EventText event={e.phere} className="small" />
+        <EventText event={e.varmala} className="small" />
         <img className="mandap" src="/art/phere.webp" alt="Illustration of the couple taking their pheras around the sacred fire" width="900" height="1084" loading="lazy" />
         <span className="fire" />
       </div>

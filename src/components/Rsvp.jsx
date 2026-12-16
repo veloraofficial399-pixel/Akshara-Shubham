@@ -7,12 +7,12 @@ const FUNCTIONS = [
   `${E.sangeet.title}, 25 Jan`,
   `${E.bhog.title} & ${E.lunch.title}, 26 Jan`,
   `${E.carnival.title}, 26 Jan`,
-  'Wedding, 27 Jan',
+  'Wedding ceremonies, 27 Jan',
   `${E.gala.title}, 27 Jan`,
 ]
 
 export function rsvpLink({ name, guests, coming, picks }) {
-  const lines = [`RSVP for the wedding of ${wedding.bride} & ${wedding.groom}`, `Name: ${name}`]
+  const lines = [`RSVP for the wedding of ${wedding.groom} & ${wedding.bride}`, `Name: ${name}`]
   if (coming) lines.push(`Attending: Yes`, `Guests: ${guests}`, `Functions: ${picks.join('; ') || 'To be confirmed'}`)
   else lines.push('Attending: Sorry, we cannot make it. Sending our love and blessings.')
   return `https://wa.me/${wedding.rsvpNumber}?text=${encodeURIComponent(lines.join('\n'))}`

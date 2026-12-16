@@ -36,6 +36,7 @@ export default function Carnival() {
         </div>
       </div>
       <img className="bg front" src="/art/carnival-front.webp" alt="" width="864" height="1536" loading="lazy" />
+      <img className="stroll" src="/art/carnival-couple.webp" alt="Illustration of the couple in pastel outfits with balloons" width="760" height="1058" loading="lazy" />
     </section>
   )
 }

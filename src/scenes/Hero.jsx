@@ -12,9 +12,9 @@ export default function Hero() {
         alt="Illustration of the couple sitting on a flower swing"
       />
       <h1 className="hero-names script">
-        {wedding.bride}
-        <small>&amp;</small>
         {wedding.groom}
+        <small>&amp;</small>
+        {wedding.bride}
       </h1>
       <span className="glow g1" /><span className="glow g2" />
     </section>

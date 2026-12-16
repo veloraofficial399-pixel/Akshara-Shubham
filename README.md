@@ -1,4 +1,4 @@
-# Akshara & Shubham: Velora wedding invitation
+# Shubham & Akshara: Velora wedding invitation
 
 Live: https://akshara-shubham.pages.dev
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { wedding } from '../data/wedding.js'
+import Monogram from '../components/Monogram.jsx'
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -17,7 +18,7 @@ export default function Opening({ onTap, onOpened }) {
       return i.decode().catch(() => {})
     }
     const go = () => on && setReady(true)
-    Promise.all(['/art/opening-bg.webp', '/art/envelope.webp', '/art/seal.webp'].map(load)).then(go)
+    Promise.all(['/art/opening-bg.webp', '/art/envelope.webp', '/art/seal-lotus.webp', '/art/monogram.webp'].map(load)).then(go)
     const t = setTimeout(go, 6000)
     return () => {
       on = false
@@ -36,13 +37,14 @@ export default function Opening({ onTap, onOpened }) {
 
   return (
     <div className={`cover s${step} ${ready ? 'ready' : ''}`}>
-      <button className="cover-in" onClick={tap} aria-label={`Open the wedding invitation of ${wedding.bride} and ${wedding.groom}`}>
+      <button className="cover-in" onClick={tap} aria-label={`Open the wedding invitation of ${wedding.groom} and ${wedding.bride}`}>
+        <Monogram className="cover-mono" />
         <span className="env">
           <span className="env-back" />
           <span className="env-card">
-            <em>{wedding.bride}</em>
-            <small>&amp;</small>
             <em>{wedding.groom}</em>
+            <small>&amp;</small>
+            <em>{wedding.bride}</em>
             <i>{wedding.dates}</i>
           </span>
           <span className="env-front" />

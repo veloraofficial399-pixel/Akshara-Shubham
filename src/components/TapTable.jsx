@@ -1,23 +1,34 @@
 import { useCallback, useState } from 'react'
-import { wedding } from '../data/wedding.js'
-import Photos from './Photos.jsx'
+import Story from './Story.jsx'
+import Wardrobe from './Wardrobe.jsx'
+import Venues from './Venues.jsx'
 import Rsvp from './Rsvp.jsx'
+
+const POPUPS = { story: Story, wardrobe: Wardrobe, venues: Venues, rsvp: Rsvp }
 
 export default function TapTable({ music }) {
   const [open, setOpen] = useState(null)
   const close = useCallback(() => setOpen(null), [])
-  const { photos, venue } = wedding
+  const Popup = POPUPS[open]
   return (
     <section className="scene table">
       <p className="table-hint rv">Tap each keepsake to open it</p>
 
-      <button className="keep keep-photos rv" onClick={() => setOpen('photos')}>
+      <button className="keep keep-story rv" onClick={() => setOpen('story')}>
         <span className="stack">
-          {[2, 1, 0].map((i) => (
-            <img key={i} className={`snap snap-${i}`} src={photos[i]} alt="" loading="lazy" width="800" height="1000" />
+          {['5a', '1b', '4a'].map((f, i) => (
+            <img key={f} className={`snap snap-${2 - i}`} src={`/story/${f}.webp`} alt="" loading="lazy" width="720" height="900" />
           ))}
         </span>
-        <span className="keep-label">Our moments</span>
+        <span className="keep-label">Our story</span>
+      </button>
+
+      <button className="keep keep-wear rv" onClick={() => setOpen('wardrobe')}>
+        <span className="clip">
+          <b>Wardrobe<br />Planner</b>
+          <img src="/art/wear-sangeet.webp" alt="" loading="lazy" width="420" height="765" />
+        </span>
+        <span className="keep-label">What to wear</span>
       </button>
 
       <button className="keep keep-music rv" onClick={music.toggle} aria-pressed={music.playing}>
@@ -26,20 +37,17 @@ export default function TapTable({ music }) {
         <span className="keep-label">{music.playing ? 'Pause our song' : 'Play our song'}</span>
       </button>
 
+      <button className="keep keep-map rv" onClick={() => setOpen('venues')}>
+        <img src="/art/map.webp" alt="" loading="lazy" width="460" height="422" />
+        <span className="keep-label">Venues</span>
+      </button>
+
       <button className="keep keep-rsvp rv" onClick={() => setOpen('rsvp')}>
         <img src="/art/letterbox.webp" alt="" loading="lazy" width="420" height="437" />
         <span className="keep-label">RSVP</span>
       </button>
 
-      {venue.map && (
-        <a className="keep keep-map rv" href={venue.map} target="_blank" rel="noopener noreferrer">
-          <img src="/art/map.webp" alt="" loading="lazy" width="460" height="422" />
-          <span className="keep-label">{venue.name || 'Venue'}</span>
-        </a>
-      )}
-
-      {open === 'photos' && <Photos onClose={close} />}
-      {open === 'rsvp' && <Rsvp onClose={close} />}
+      {Popup && <Popup onClose={close} />}
     </section>
   )
 }
