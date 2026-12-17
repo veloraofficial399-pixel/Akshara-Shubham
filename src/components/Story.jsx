@@ -1,12 +1,16 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { wedding } from '../data/wedding.js'
 import Modal from './Modal.jsx'
 
 const pages = wedding.story
 
-export default function Story({ onClose }) {
+export default function Story({ onClose, start = 0 }) {
   const reel = useRef(null)
-  const [at, setAt] = useState(0)
+  const [at, setAt] = useState(start)
+  // Open on the chapter whose photo was tapped.
+  useLayoutEffect(() => {
+    reel.current.scrollLeft = start * reel.current.clientWidth
+  }, [start])
   const go = (i) => reel.current.scrollTo({ left: i * reel.current.clientWidth, behavior: 'smooth' })
   const onScroll = (e) => setAt(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))
   return (

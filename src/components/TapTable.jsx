@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react'
+import { wedding } from '../data/wedding.js'
 import Story from './Story.jsx'
 import Wardrobe from './Wardrobe.jsx'
 import Venues from './Venues.jsx'
@@ -8,20 +9,26 @@ const POPUPS = { story: Story, wardrobe: Wardrobe, venues: Venues, rsvp: Rsvp }
 
 export default function TapTable({ music }) {
   const [open, setOpen] = useState(null)
+  const [chapter, setChapter] = useState(0)
+  const openChapter = (i) => (setChapter(i), setOpen('story'))
   const close = useCallback(() => setOpen(null), [])
   const Popup = POPUPS[open]
   return (
     <section className="scene table">
       <p className="table-hint rv">Tap each keepsake to open it</p>
 
-      <button className="keep keep-story rv" onClick={() => setOpen('story')}>
-        <span className="stack">
-          {['5a', '5b', '4a'].map((f, i) => (
-            <img key={f} className={`snap snap-${2 - i}`} src={`/story/${f}.webp`} alt="" loading="lazy" width="720" height="900" />
-          ))}
-        </span>
-        <span className="keep-label">Our story</span>
-      </button>
+      <div className="chapters">
+        <h2 className="script rv">Our Story</h2>
+        {wedding.story.map((p, i) => (
+          <button key={p.title} className="chapter rv" onClick={() => openChapter(i)}>
+            <span className="snap">
+              <img src={`/story/${p.photos[0]}.webp`} alt="" loading="lazy" width="720" height="900" />
+              <b>{p.title}</b>
+            </span>
+          </button>
+        ))}
+        <p className="scroll-cue rv">Scroll down<i aria-hidden="true" /></p>
+      </div>
 
       <button className="keep keep-wear rv" onClick={() => setOpen('wardrobe')}>
         <span className="clip">
@@ -47,7 +54,7 @@ export default function TapTable({ music }) {
         <span className="keep-label">RSVP</span>
       </button>
 
-      {Popup && <Popup onClose={close} />}
+      {Popup && <Popup onClose={close} start={chapter} />}
     </section>
   )
 }
