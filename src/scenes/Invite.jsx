@@ -2,7 +2,7 @@ import { wedding } from '../data/wedding.js'
 
 const Person = ({ name, family }) => (
   <>
-    <h2 className="script">{name}{family.title && <small> ({family.title})</small>}</h2>
+    <h2 className="script">{name}</h2>
     {[family.grand, family.child].map(([role, names]) => (
       <p className="fam" key={role}><i>{role}</i>{names}</p>
     ))}

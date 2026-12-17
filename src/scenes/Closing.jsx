@@ -9,7 +9,7 @@ export default function Closing() {
         <Monogram />
         <p>Your presence is the blessing we look forward to most</p>
         <p className="closing-love">With warm regards</p>
-        <h2>{wedding.regards[0]}<small className="script">&amp;</small>{wedding.regards[1]}</h2>
+        <h2>{wedding.regards.join(' & ')}<br />Family</h2>
       </div>
       <p className="credit">
         Crafted by{' '}

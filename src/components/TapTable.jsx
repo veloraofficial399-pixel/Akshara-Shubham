@@ -16,7 +16,7 @@ export default function TapTable({ music }) {
 
       <button className="keep keep-story rv" onClick={() => setOpen('story')}>
         <span className="stack">
-          {['5a', '1b', '4a'].map((f, i) => (
+          {['5a', '5b', '4a'].map((f, i) => (
             <img key={f} className={`snap snap-${2 - i}`} src={`/story/${f}.webp`} alt="" loading="lazy" width="720" height="900" />
           ))}
         </span>
